@@ -1,41 +1,64 @@
-# 🔋 Battery Widget
+<h1 align="center">🔋 Battery Widget</h1>
 
 <p align="center">
-  <img src="screenshot.png" alt="Battery Widget showing connected Bluetooth devices and their battery levels" width="420">
+  <b>Your Bluetooth batteries — always on screen, never in the way.</b><br>
+  A tiny floating card that watches your keyboards, mice, earbuds and headsets for you.
 </p>
 
 <p align="center">
-  <strong>A tiny floating widget that shows the battery level of your Bluetooth devices — always visible, never in the way.</strong><br>
-  Keyboards, mice, earbuds, headsets: if it's connected over Bluetooth, this little card keeps an eye on its battery for you.
-</p>
-
-<p align="center">
+  <a href="https://github.com/abdelfattahaboud/battery-widget/releases"><img src="https://img.shields.io/github/v/release/abdelfattahaboud/battery-widget?color=3b82f6&label=download%20the%20app&logo=windows" alt="Latest release"></a>
+  <img src="https://img.shields.io/github/downloads/abdelfattahaboud/battery-widget/total?color=34d399" alt="Total downloads">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white" alt="Windows">
-  <img src="https://img.shields.io/badge/Dependencies-none-brightgreen" alt="No dependencies">
+  <img src="https://img.shields.io/badge/Dependencies-Zero-brightgreen" alt="Zero dependencies">
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10/11">
   <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
 </p>
+
+<p align="center">
+  <img src="screenshot.png" alt="Battery Widget showing connected Bluetooth devices and their battery levels" width="330">
+</p>
+
+<p align="center"><i>Live Bluetooth battery levels in a borderless, always-on-top floating card.</i></p>
+
+---
+
+## 📖 Contents
+
+- [✨ Features](#-features)
+- [🚀 Get Started](#-get-started)
+- [🎛️ How to Use](#️-how-to-use)
+- [⚙️ How It Works](#️-how-it-works)
+- [🛠️ Tech Stack](#️-tech-stack)
+- [🗂️ Project Structure](#️-project-structure)
+- [📝 Good to Know](#-good-to-know)
 
 ---
 
 ## ✨ Features
 
-- **Live Bluetooth battery levels** — percentage and a drawn battery icon for every connected Bluetooth device that reports one (keyboards, mice, earbuds, headsets…)
-- **Floating, always-on-top card** — a borderless, transparent window that stays on top of everything and can be **dragged anywhere** on the screen
-- **Auto-refresh every minute** — plus a manual refresh button (⟳) and an "آخر تحديث" (last updated) timestamp in the corner
-- **Color-coded battery health**
-  - 🟢 Green — 50% and above
-  - 🟠 Amber — 20% – 49%
-  - 🔴 Red — under 20%, with a "شحن منخفض" (low battery) warning
-- **Automatic device icons** — ⌨ for keyboards, 🖱 for mice, 🎧 for audio gear
-- **Zero dependencies** — built only with Python's standard library (Tkinter), so it just runs
-- **Never freezes the UI** — device queries run on a background thread while the widget stays responsive
+| | |
+|---|---|
+| 🔋 **Live battery levels** | Percentage + a drawn battery icon for every connected Bluetooth device that reports one |
+| 🪟 **Floating card** | Borderless, transparent and always on top — **drag it anywhere** on your desktop |
+| 🔄 **Hands-free refresh** | Re-checks your devices every 60 seconds, plus a manual ⟳ button and a last-updated timestamp |
+| 🟢🟠🔴 **Color-coded health** | Green ≥ 50% · Amber 20–49% · Red < 20% with a low-battery warning |
+| 🎧 **Smart device icons** | ⌨ keyboards, 🖱 mice and 🎧 audio gear are recognized automatically |
+| ⚡ **Never freezes** | Device queries run on a background thread — the widget stays perfectly responsive |
+| 🪶 **Feather-light** | Pure Python standard library. Nothing to install, nothing to maintain |
 
-## 🚀 Quick Start
+## 🚀 Get Started
 
-### Option A — Run from source
+### Option 1 — Just run it (recommended)
 
-**Requirements:** Python 3.10 or newer on Windows. That's it — no packages to install.
+1. Download **`BatteryWidget.exe`** from the [**latest release**](https://github.com/abdelfattahaboud/battery-widget/releases)
+2. Double-click it — the widget appears on your desktop. No installation, no Python, no dependencies.
+
+> [!NOTE]
+> Windows SmartScreen may warn on first launch because the app isn't code-signed. Click **More info → Run anyway**.
+
+### Option 2 — Run from source
+
+**Requirements:** Python 3.10+ on Windows — that's it, zero packages to install.
 
 ```bash
 git clone https://github.com/abdelfattahaboud/battery-widget.git
@@ -44,63 +67,78 @@ cd battery-widget
 python battery_widget.py
 ```
 
-> **Tip:** Prefer a ready-made app? Grab `BatteryWidget.exe` from the [Releases](https://github.com/abdelfattahaboud/battery-widget/releases) section — double-click and go, no Python needed.
+<details>
+<summary><b>🔨 Build your own .exe</b></summary>
 
-### Option B — Build your own `.exe`
-
-Double-click **`build_exe.bat`**, or run the same command manually:
+Double-click **`build_exe.bat`**, or run the same thing by hand:
 
 ```bash
 pip install pyinstaller
 python -m PyInstaller --onefile --noconsole --icon battery.ico --name BatteryWidget battery_widget.py
 ```
 
-The executable will be created in the `dist\` folder.
+The finished app lands in `dist\BatteryWidget.exe`.
+
+</details>
 
 ## 🎛️ How to Use
 
-- **Move it** — drag the card anywhere on your desktop; it stays on top of other windows
-- **Refresh now** — click the ⟳ button in the top-right corner (it also refreshes automatically every 60 seconds)
-- **Close it** — click the ✕ button; the widget exits completely
-- The card grows and shrinks automatically depending on how many devices are connected, and shows "مفيش أجهزة متوصلة" (no devices connected) when nothing is paired/connected
+| Action | How |
+|---|---|
+| **Move the widget** | Drag it anywhere — it always stays on top |
+| **Refresh now** | Click the ⟳ button (top-right) |
+| **Close it** | Click the ✕ button — the widget exits completely |
+| **Nothing connected?** | It shows *“no devices connected”* and keeps watching in the background |
+
+The card automatically grows and shrinks with the number of connected devices.
 
 ## ⚙️ How It Works
 
-Windows doesn't offer a simple public API for Bluetooth battery levels, so the widget asks Windows directly with a built-in PowerShell query:
+Windows has no simple public API for Bluetooth battery levels, so the widget asks Windows directly with a built-in PowerShell query:
 
-1. `Get-PnpDevice` lists the currently present Bluetooth devices (`BTH*` / `BTHLE*`).
-2. For each device it reads the **battery level property** and the **connected-state property** from the PnP device store.
-3. Results are parsed in Python — including the classic duplicate `"… Hands-Free AG"` audio entries, which are merged, and BLE devices (like many keyboards) whose battery reading itself proves they're connected.
-4. The query runs on a background thread (it can take a few seconds), and the UI polls for the result, then redraws the card.
-
-## 🗂️ Project Structure
-
+```mermaid
+flowchart LR
+    A[Every 60 seconds] --> B[Background thread]
+    B --> C["PowerShell: Get-PnpDevice"]
+    C --> D[Read battery + connected state]
+    D --> E[Parse & tidy the list]
+    E --> F[Redraw the widget]
 ```
-battery-widget/
-├── battery_widget.py    # The entire app (UI + device polling)
-├── battery.ico          # App icon used for the executable
-├── build_exe.bat        # One-click PyInstaller build script
-├── screenshot.png       # Screenshot shown above
-└── README.md
-```
+
+It lists present Bluetooth devices, reads each one's battery-level and connected-state properties from the PnP device store, merges the classic duplicate *“Hands-Free AG”* audio entries, and redraws the card — all without ever blocking the UI.
 
 ## 🛠️ Tech Stack
 
-| Component | Technology |
-| --- | --- |
-| Language | Python 3 |
-| GUI | Tkinter (built-in) with a custom-drawn `Canvas` interface |
+| Layer | Technology |
+|---|---|
+| Language | 🐍 Python 3 |
+| Interface | Tkinter `Canvas`, fully custom-drawn, transparent & borderless |
 | Device data | PowerShell `Get-PnpDevice` via `subprocess` |
-| Background work | `threading` — device queries never block the UI |
-| Packaging | PyInstaller |
+| Background work | `threading` — slow queries never freeze the window |
+| Packaging | PyInstaller → single-file `.exe` |
 
-## 📝 Notes
+## 🗂️ Project Structure
 
-- **Windows only** — the app relies on Windows' PnP device store and PowerShell, both built into Windows 10 and 11.
-- Battery percentages are shown for devices that report them; other connected devices are shown with a green dot instead.
-- The first refresh after launching can take a few seconds while Windows is queried — the footer shows "بيحدّث…" (updating) until the first result arrives.
-- Device icon guesses are based on keywords in the device name (`icon_for()` in the code) — feel free to add your own brands to the list.
+```text
+battery-widget/
+├── battery_widget.py    # The whole app — UI + device polling
+├── battery.ico          # App icon used for the executable
+├── build_exe.bat        # One-click PyInstaller build script
+├── screenshot.png       # Screenshot used in this README
+├── BatteryWidget.spec   # PyInstaller build configuration
+└── README.md
+```
 
-## 📄 License
+## 📝 Good to Know
 
-Released under the [MIT License](LICENSE) — feel free to use, modify, and share.
+- **Windows only** — it relies on the PnP device store and PowerShell, both built into Windows 10 and 11.
+- Devices that don't report a battery level are still listed, with a green *connected* dot.
+- The first refresh after launch can take a few seconds while Windows is queried — the footer shows an *updating* state until the first result lands.
+- Device icons are picked by keywords in the device name — add your own brands in `icon_for()`.
+
+---
+
+<p align="center">
+  <b>Made with 🐍 Python & Tkinter — zero dependencies</b><br>
+  <sub>Released under the <a href="LICENSE">MIT License</a> — use it, remix it, share it.</sub>
+</p>
