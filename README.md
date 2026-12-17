@@ -1,7 +1,7 @@
 # 🔋 Battery Widget
 
 <p align="center">
-  <img src="screenshot.png" alt="Battery Widget showing a connected Bluetooth keyboard at 25%" width="420">
+  <img src="screenshot.png" alt="Battery Widget showing connected Bluetooth devices and their battery levels" width="420">
 </p>
 
 <p align="center">
