@@ -1,0 +1,5 @@
+# Battery Widget uses only the Python standard library (tkinter, subprocess,
+# threading) — there is nothing to install to run it from source.
+#
+# To build the .exe you will additionally need PyInstaller:
+#   pip install pyinstaller
